@@ -48,7 +48,7 @@ Thanks to the Feather board no external power is required to work with the Wings
 However, it can still operate without one if the user provides 3.3 V on pin J3-2, GND on pin J3-4, and VBAT (J1-1) and/or USB (J1-3).
 The 3,3V required for the Argos-SMD VDD is extracted from the power convertissor of the Feather board. The power of the Amplifier is extracted thanks to the [TPS63901](https://www.ti.com/product/TPS63901).
 
-The TPS63901 is a buck/boost converter with a 75 nA quiescent current, supporting input voltages from 1.8 V to 5.5 V. It provides two possible output voltages based on the SEL pin state. By default, it supplies 3.3 V at up to 400 mA when SEL is pulled high. If SEL is pulled low, the output voltage switches to 1.8 V.
+The TPS63901 is a buck/boost converter with a 75 nA quiescent current, supporting input voltages from 1.8 V to 5.5 V. It provides two possible output voltages based on the SEL pin state. By default, it supplies 3.3 V at up to 400 mA when SEL is pulled high. If SEL is pulled low, the output voltage switches to 1.8 V. The SEL pin could be managed by the SMD module thanks to the pin GPIOC1 or via the Feather board with the pin D11.
 
 To change the secondary (low) output voltage, adjust R27 according to the required value as specified in the datasheet. For proper transmission, keep SEL high to maintain a 3.3 V output.
 
