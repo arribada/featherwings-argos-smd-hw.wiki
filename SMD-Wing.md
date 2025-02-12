@@ -62,27 +62,8 @@ Each pin from the Feather headers is routed through a 0-ohm resistor, and by def
 The following image shows the pinout of the [Adafruit Feather nRF52840](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather) used for the test and the pinout definition of the Wings-SMD.
 
 <p align="center">
-  <img src="https://learn.adafruit.com/assets/114673" alt="Block Diagram">
+  <img src="https://github.com/user-attachments/assets/58cb007b-b206-4e0f-b3e5-3b6f262fbcaf" alt="nRF52840 pinout">
 </p>
-
-- The **NRST** pin already includes a pull-up resistor and an ESD protection.
-- **Debugger interface pins required:**
-    - **SWCLK**
-    - **SWDIO**
-    - **NRST**
-    - **SWO** (optional, debug trace)
-    - **VDD**
-    - **GND**
-- **UART default interface with the default Kineis firmware for AT commands:**
-    - **PA2** – LPUART_TX
-    - **PA3** – LPUART_RX
-- **LPM (Low Power Mode) with the default firmware is set to PB13.**
-- I2C, SPI, UART and free GPIO available.
-
-
-## Integration
-
-
 
 # Firmware
 
