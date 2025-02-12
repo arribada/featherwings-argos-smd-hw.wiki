@@ -1,10 +1,10 @@
 # General
 ## Overview
-
+**Small, versatile and Kineis pre-certified**
 <p align="center">
   <img src="https://arribada.org/wp-content/uploads/2025/01/SMD_module_feature1.png" alt="SMD Module">
 </p>
-**Small, versatile and Kineis pre-certified**
+
 
 The **Arribada** **Argos SMD module** is a compact, high-performance PCB designed to facilitate satellite **uplink** communication for a wide range of applications.
 
