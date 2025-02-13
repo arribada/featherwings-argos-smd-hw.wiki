@@ -14,11 +14,11 @@ This board is dedicated for use with Adafruit Feather boards and has been thorou
 Version managed by git repository under Releases and Tags.
 
 Latest (02/2025):
-    V1.0 production (branch breakout-v1.0)
+* V1.0 production (branch breakout-v1.0)
 
 # Hardware
 ## Technical Specifications
-* Dimensions: 51x30 mm
+* Dimensions: 51x30 mm, 7grams
 * Power Supply Voltages provided by Feather board:
   * Powered by USB or Battery required for Uplink.
   * System voltage (3,3V) required for core operation .
@@ -59,14 +59,18 @@ The converter typically takes about 2.375 ms to ramp up to 3.3 V during soft
 
 ## Pinout
 Each pin from the Feather headers is routed through a 0-ohm resistor, and by default only the UART and WAKEup signals are actively connected. The Feather interface also supplies 3.3 V power to the board and provides access to either USB or battery voltage.
-The following image shows the pinout of the [Adafruit Feather nRF52840](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather) used for the test and the pinout definition of the Wings-SMD.
+The following image shows the pinout of the [Adafruit Feather nRF52840](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather) used for the test and the link with the with Wings-SMD. 
+NM = Not Mounted.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a71d2af9-3c56-43e3-be53-d75c26bdd8f6" alt="nRF52840 pinout">
 </p>
 
-# Firmware
+## Programming
+The Wings-SMD, combined with the SMD module, is pre-programmed with the **argos-smd-at-kineis-firmware**. Currently, to program or update the SMD module through the Wings-SMD, a **TC2030-NL** (No Legs) connector is required. This connector must be attached to a compatible programmer, such as the **J-LINK Edu Mini** or an **ST-LINK**. During development, a **TC2030 clip** can be used to keep the programmer securely in place.
 
+# Firmware
+More details about how the firmware works can be found in the dedicated Wiki page of the repository.
 Includes:
 * [SMD Module firmware](https://github.com/arribada/argos-smd-at-kineis-firmware) based on Kineis stack
 * Feather nRF52840 [Arduino test code](https://github.com/arribada/argos-smd-test-arduino)
