@@ -62,7 +62,7 @@ Each pin from the Feather headers is routed through a 0-ohm resistor, and by def
 The following image shows the pinout of the [Adafruit Feather nRF52840](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather) used for the test and the pinout definition of the Wings-SMD.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/58cb007b-b206-4e0f-b3e5-3b6f262fbcaf" alt="nRF52840 pinout">
+  <img src="https://github.com/user-attachments/assets/a71d2af9-3c56-43e3-be53-d75c26bdd8f6" alt="nRF52840 pinout">
 </p>
 
 # Firmware
