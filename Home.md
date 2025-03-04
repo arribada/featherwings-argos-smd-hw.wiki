@@ -18,6 +18,10 @@ This wiki provides comprehensive resources and detailed hardware descriptions fo
 * **Integration Options**: Feather breakout board available for seamless testing and integration; only power and an antenna are necessary.
 * **Flexibility**: Can be used as a standalone solution or an RF module.
 * **Kineis Compatibility**: Fully compatible with KINEIS stack and KINEIS GUI; certified by Kineis/CNES for all modulation (LDA2, VLDA4, LDK)
+<p align="center">
+  <img src="(https://github.com/user-attachments/assets/9f39a610-58e1-4dc0-8e71-efe740c3a773" alt="Tx_time">
+</p>
+
 
 # Where to order
 
