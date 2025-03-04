@@ -19,7 +19,7 @@ This wiki provides comprehensive resources and detailed hardware descriptions fo
 * **Flexibility**: Can be used as a standalone solution or an RF module.
 * **Kineis Compatibility**: Fully compatible with KINEIS stack and KINEIS GUI; certified by Kineis/CNES for all modulation (LDA2, VLDA4, LDK)
 <p align="center">
-  <img src="(https://github.com/user-attachments/assets/1af27394-f5ca-4e2c-87a2-9eb9cae6ca64" alt="Tx_time">
+  <img src="(https://github.com/user-attachments/assets/1af27394-f5ca-4e2c-87a2-9eb9cae6ca64.jpg" alt="Tx_time">
 </p>
 
 
