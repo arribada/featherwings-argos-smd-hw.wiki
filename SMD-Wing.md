@@ -1,147 +1,229 @@
 # General
+
 ## Overview
 <p align="center">
   <img src="https://github.com/user-attachments/assets/9cf936c4-3816-4088-a1c9-6905af9b1f83" alt="Full Kit">
 </p>
 
-The SMD Wings board provides a complete solution for satellite uplink development. It comes with the SMD Module pre-soldered and pre-flashed with the latest firmware, ensuring out-of-the-box functionality. Its Feather-compatible design enables rapid prototyping by seamlessly integrating with Feather boards, while streamlined testing offers reliable Argos SMD connectivity. Designed with production in mind, this board makes it easy for developers to transition from prototyping to full-scale manufacturing with minimal changes.
+The **SMD Wings board** provides a complete solution for **satellite uplink development**.  
+It comes with the **SMD module pre-soldered and pre-flashed** with the latest firmware, ensuring out-of-the-box functionality.  
 
-This board is fully-certified by CLS/CNES and can communicate with satellites with just a valid ID—simply request your ID from CLS and upload it to the board using an AT command.
+Its **Feather-compatible design** enables rapid prototyping by seamlessly integrating with Feather boards, while streamlined testing ensures reliable **Argos SMD connectivity**. Designed with production in mind, this board simplifies the transition from prototyping to large-scale manufacturing with minimal hardware changes.
 
-This board is dedicated for use with Adafruit Feather boards and has been thoroughly tested with the nRF52840 Feather.
+✅ **Certified by CLS/CNES** – the board can communicate with satellites with just a valid ID.  
+Request your ID from CLS and upload it to the board using a simple AT command.
+
+This board is dedicated for use with **Adafruit Feather boards** and has been thoroughly tested with the **nRF52840 Feather**.
+
+---
 
 ## Versions
-Version managed by git repository under Releases and Tags.
+Versioning is managed via **GitHub Releases** and **Tags**.  
 
-Latest (02/2025):
-* V1.0 production (branch breakout-v1.0)
+- **Latest (02/2025):**
+  * **V1.0 production** (`branch breakout-v1.0`)
+
+---
 
 # Hardware
+
 ## Technical Specifications
-* Dimensions: 51x30 mm, 7grams
-* Power Supply Voltages provided by Feather board:
-  * Powered by USB or Battery required for Uplink.
-  * System voltage (3,3V) required for core operation .
-* Tested with the nRF52840 Feather board, enabling bluetooth communication
-* Reference design for power amplifier dedicated LDO
-* u.FL and pi-filter defined.
-* Integrated programmer
-* Pinout with easy connection with Serial/Uart for KimGUI communication
+- **Dimensions:** 51 × 30 mm  
+- **Weight:** 7 g  
+- **Power Supply:** provided by Feather board  
+  - Powered by **USB** or **Battery** (required for uplink)  
+  - **System voltage (3.3 V)** required for core operation  
+- **Tested with nRF52840 Feather**, enabling BLE communication  
+- **Reference design** includes a dedicated LDO for the power amplifier  
+- **u.FL connector** and **Pi-filter** integrated  
+- **On-board programmer**  
+- **Pinout** provides easy access to Serial/UART for KimGUI communication  
 
-## Block diagram
+---
 
-Below is a brief explanation of the block diagram for the Wings-SMD board. The dotted lines represent optional test connections that can be used during development or debugging:
+## Block Diagram
 
-* External VPA Header (J5): Provides an optional way to test the VPA power supply for the power amplifier.
-* Debugger Connector (J6): An additional header for easy serial/USB connections, allowing use of CLS’s KimGui software for AT command testing.
-* Qwiic I2C Connector (J7): Enables the addition of other I2C devices or peripherals to the system.
-* Feather Headers (J1 & J3): These connect the Wings-SMD board to an Feather board. 
+Below is a simplified explanation of the block diagram.  
+Dashed lines represent **optional test connections** available during development or debugging:
+
+- **External VPA Header (J5):** Optional test access for PA power supply.  
+- **Debugger Connector (J6):** Easy serial/USB interface for CLS KimGUI software (AT command testing).  
+- **Qwiic I²C Connector (J7):** Expansion port for external I²C devices.  
+- **Feather Headers (J1 & J3):** Main interface to Feather boards.  
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/191c60bf-bb10-48b3-a3b8-c3ed8c38fd54" alt="Block Diagram">
 </p>
 
+---
 
-## Power requirements
-Thanks to the Feather board no external power is required to work with the Wings-SMD, only a battery or an USB cable connected to the Feather board is sufficient. [Check power management of nRF52840](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather/power-management-2).
+## Power Requirements
+Thanks to the Feather board, **no external power supply** is required.  
+A simple **USB cable** or **battery** connected to the Feather is sufficient.  
 
-However, it can still operate without one if the user provides 3.3 V on pin J3-2, GND on pin J3-4, and VBAT (J1-1) and/or USB (J1-3).
-The 3,3V required for the Argos-SMD VDD is extracted from the power convertissor of the Feather board. The power of the Amplifier is extracted thanks to the [TPS63901](https://www.ti.com/product/TPS63901).
+🔗 [nRF52840 Feather Power Management](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather/power-management-2)
 
-The TPS63901 is a buck/boost converter with a 75 nA quiescent current, supporting input voltages from 1.8 V to 5.5 V. It provides two possible output voltages based on the SEL pin state. By default, it supplies 3.3 V at up to 400 mA when SEL is pulled high. If SEL is pulled low, the output voltage switches to 1.8 V. The SEL pin could be managed by the SMD module thanks to the pin GPIOC1 or via the Feather board with the pin D11.
+It can also operate without a Feather if the user supplies:  
+- **3.3 V** on **J3-2**  
+- **GND** on **J3-4**  
+- **VBAT (J1-1)** and/or **USB (J1-3)**  
 
-To change the secondary (low) output voltage, adjust R27 according to the required value as specified in the datasheet. For proper transmission, keep SEL high to maintain a 3.3 V output.
+The 3.3 V required for Argos-SMD **VDD** comes from the Feather’s power regulator.  
+The PA amplifier is powered via the **TPS63901 buck/boost converter**.  
 
-    Note: In the schematic, the SEL pin is incorrectly labeled as PGOOD and should be updated to reflect its actual function.
+- **Input range:** 1.8 V – 5.5 V  
+- **Quiescent current:** 75 nA  
+- **Output:** 3.3 V (400 mA, SEL = HIGH) or 1.8 V (SEL = LOW)  
+- **Control:** SEL pin managed either by **SMD GPIOC1** or **Feather D11**  
+- **Secondary voltage:** adjustable via resistor R27  
 
-The converter typically takes about 2.375 ms to ramp up to 3.3 V during soft-start.
+⚠️ **Note:** In the schematic, the **SEL pin is mislabeled as PGOOD**. Update accordingly.  
 
+⏱ **Startup time:** ~2.375 ms to ramp up to 3.3 V (soft-start).  
+
+---
 
 ## Pinout
-Each pin from the Feather headers is routed through a 0-ohm resistor, and by default only the UART and WAKEup signals are actively connected. The Feather interface also supplies 3.3 V power to the board and provides access to either USB or battery voltage.
-The following image shows the pinout of the [Adafruit Feather nRF52840](https://learn.adafruit.com/introducing-the-adafruit-nrf52840-feather) used for the test and the link with the with Wings-SMD. 
-NM = Not Mounted.
+
+### Wing ↔ Feather Interface
+Each pin from the Feather headers is routed through a **0-Ω resistor**.  
+By default, only **UART** and **Wake-up** signals are actively connected.  
+
+The Feather provides:  
+- **3.3 V power**  
+- **USB/Battery input voltage**  
+- **Direct communication signals**  
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a71d2af9-3c56-43e3-be53-d75c26bdd8f6" alt="nRF52840 pinout">
 </p>
 
-## Hardware configuration
-The Wing communicates with the Feather via UART. By default, the two 0-Ω 0402 resistors must be soldered onto the board to enable communication.
+---
+
+### Connectors
+
+#### J5 – Power Connector (VDD_PA)
+Provides access to:  
+- **VDD_PA**  
+- **VPA_SEL** (1 → 3.3 V default, 0 → 1.8 V disabled)  
+- **VPA_EN**  
+- **GND**
+
+⚠️ **Important:**  
+- Pins are mainly for **monitoring**.  
+- Controlled directly by STM32.  
+- **Wing v1.0**: missing pull-up (VPA_SEL) and pull-down (VPA_EN) → undefined states if STM is OFF.  
+- **Wing v1.1**: resistors added.  
+- **VDD_PA** directly connected to LDO output → cut PCB trace before injecting external voltages.  
+
+---
+
+#### J6 – UART Connector (STM32)
+Provides external access to STM32 UART.  
+- **3V3, RX, TX, GND**
+
+⚠️ **Warning:** If Feather communicates via UART, the line may be **unavailable** when also used on PC with KimGUI.  
+
+---
+
+#### J4 – Programming Connector
+Used for **SMD module programming**.  
+
+---
+
+#### J7 – I²C Connector (Qwiic)
+- Qwiic-compatible I²C port.  
+- Default: connected to Feather.  
+- To connect to SMD: populate **R15 & R16**.  
+
+---
+
+#### SPI Interface
+- Not used by default.  
+- Experimental draft implementation available.  
+
+---
+
+#### J1 – Antenna Connector (U.FL)
+Connects the antenna to the **satellite module**.  
+
+<p align="center">
+   <img width="1354" height="457" alt="image" src="https://github.com/user-attachments/assets/988a6a5c-f649-4b89-91da-559684955295" />
+</p>
+
+---
+
+## Hardware Configuration
+
+The Wing communicates with the Feather via **UART**.  
+By default, two **0-Ω 0402 resistors** must be soldered to enable communication.  
 
 <p align="center">
   <img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/521778f3-3806-463d-a812-e27d12065eb0" />
 </p>
 
-Another connection between the Feather and the Wing that can be added is the wake-up pin. In the firmware, PB3 is used by default (see main.c and lpm.c). On the Wing, PB3 is assigned to SWO by default in version 1.0 (this was changed in version 1.1 with the hardware modification described below).
-* Hardware solution
+### Wake-Up Pin
+By default, firmware uses **PB3** (see *main.c* and *lpm.c*).  
+- **Wing v1.0:** PB3 used as SWO  
+- **Wing v1.1:** HW modification applied (see below)  
 
-* * Remove R23 resistors (0-ohm 0402)
+#### Hardware Solution
+- Remove **R23** (0-Ω 0402)  
 <p align="center">
-    <img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/77baf9e5-95a5-4e33-acff-f9d3582a669d" />
+  <img width="450" height="300" src="https://github.com/user-attachments/assets/77baf9e5-95a5-4e33-acff-f9d3582a669d" />
 </p>
 
-* * Populate resistor R18 (0-Ω, 0402).
+- Populate **R18** (0-Ω 0402)  
 <p align="center">
-   <img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/f53c26c9-89fb-4a84-93d7-0d1137abd883" />
+  <img width="450" height="300" src="https://github.com/user-attachments/assets/f53c26c9-89fb-4a84-93d7-0d1137abd883" />
 </p>
 
-* Software solution
-
-Replace pin PB3 in the main.h file with the desired pin, and ensure that the appropriate 0-Ω resistors are connected to the Wing.
+#### Software Solution
+Update *main.h* and connect appropriate resistors:  
 ```c
 #define EXT_WKUP_BUTTON_Pin GPIO_PIN_3
 #define EXT_WKUP_BUTTON_GPIO_Port GPIOB
 ```
 
-Also check the lpm.c file and update the corresponding configWakeUpPins.
+Update *lpm.c* to configure `configWakeUpPins`:  
 ```c
-/**
- * @brief Function used to configure the external wakeup pins to exit low power mode (standby and
- *        shutdown only)
- *
- * @note So far, it is coded to exit standby or shutdown only.
- * @note So far, the wakeup pin is directly hardcoded in the core fo this function:
- *       * WKUP2 (PC13, blue user button) falling edge.
- *
- * @todo Need to add input parameter to make it generic regarding the wakeup pins configuration.
- */
 static void LPM_configWakeUpPins(void)
 {
-	/* Disable all wakeup first */
-	HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN1);
-	HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN2);
-	HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN3);
+    HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN1);
+    HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN2);
+    HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN3);
 
-	/* clear all wakeup flags in status register */
-	__HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+    __HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
 
-	/* But enable wakeup with:
-	 * * falling edge on wakeup pin 2, i.e. PC13,  user blue button
-	 * Pressing the user button will exit from shutdown mode.
-	 */
-	HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN3_HIGH);
+    HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN3_HIGH);
 }
 ```
 
+---
+
 ## Programming
-The Wings-SMD, combined with the SMD module, is pre-programmed with the **argos-smd-at-kineis-firmware**. Currently, to program or update the SMD module through the Wings-SMD, a **TC2030-NL** (No Legs) connector is required. This connector must be attached to a compatible programmer, such as the **J-LINK Edu Mini** or an **ST-LINK**. During development, a **TC2030 clip** can be used to keep the programmer securely in place.
+The Wings-SMD (with SMD module) is pre-flashed with:  
+**[argos-smd-at-kineis-firmware](https://github.com/arribada/argos-smd-at-kineis-firmware)**  
+
+To update or reprogram:  
+- Requires **TC2030-NL** connector (No Legs)  
+- Compatible with **J-LINK Edu Mini** or **ST-LINK**  
+- For development: use a **TC2030 clip** to secure the programmer.  
+
+---
 
 # Firmware
-More details about how the firmware works can be found in the dedicated Wiki page of the repository.
-Includes:
-* [SMD Module firmware](https://github.com/arribada/argos-smd-at-kineis-firmware) based on Kineis stack
-* Feather nRF52840 [Arduino test code](https://github.com/arribada/argos-smd-test-arduino)
-* [SMD module Zephyr driver](https://github.com/arribada/argos-smd-driver-zephyr) (not open yet)
+See dedicated Wiki pages for details:  
+- [SMD Module firmware](https://github.com/arribada/argos-smd-at-kineis-firmware) (Kineis stack)  
+- [Arduino test code for Feather nRF52840](https://github.com/arribada/argos-smd-test-arduino)  
+- [Zephyr SMD driver](https://github.com/arribada/argos-smd-driver-zephyr) *(coming soon)*  
+
+---
 
 # Software
+- **CLS KimGUI** (request from CLS) – AT command interface for SMD  
+  *Version ≥ 4.1.2*  
+- **CLS Emulsat** (request from CLS) – Satellite communication test with Adalm-PLUTO SDR  
+  *Version ≥ 0.9*  
 
-Includes:
-* CLS KimGUI interface (ask to CLS), software to communicate with AT command to the SMD module
-  * Version >= 4.1.2
-
-* CLS Emulsat (ask to CLS), software dedicated to test the communication with Adalm-PLUTO SDR
-  * Version >= 0.9
-
-
-***
+---
