@@ -201,6 +201,46 @@ static void LPM_configWakeUpPins(void)
 
 ---
 
+## Standalone Operation (Experimental Hack)
+
+In some scenarios, you may wish to operate the **Wings-SMD board without a Feather host MCU** (e.g., for testing or custom integration). This is considered an **advanced/unsupported configuration** and requires hardware modifications (**a dedicated standalone board coming soon)**.
+
+⚠️ **Warning:** Standalone operation is intended for advanced users only. Use with caution, as it may bypass safety features and invalidate standard usage.
+
+---
+
+### Option 1 – Direct Power Supply with Onboard LDO
+If you can provide a stable **3.3 V supply** directly to the breakout board, the onboard **LDO regulator** will continue to power the **PA (Power Amplifier)** in this mode.
+
+- Supply **3.3 V** and connect **RX/TX/GND** through **J6** for communication with your MCU.  
+- The onboard power path remains unchanged, simplifying setup.
+
+
+<p align="center">
+  <img width="450" height="300" src="https://github.com/user-attachments/assets/95634804-414f-43b5-97e7-0e1de932d0e1" />
+</p>
+
+---
+
+### Option 2 – Bypass the Onboard LDO via J5
+For more advanced testing, it is possible to bypass the breakout board’s LDO and power the PA externally using **J5**.
+
+Steps:
+1. **Cut the option pad** that connects the LDO output to the PA power line.  
+   *(This isolates the onboard regulator from the PA.)*  
+2. Provide your **external PA supply** via **J5**.  
+   - J5 pins: **VDD_PA**, **VPA_SEL**, **VPA_EN**, **GND**  
+
+This configuration ensures the PA is powered only by your external source, not the onboard LDO.
+<img width="1018" height="1003" alt="image" src="https://github.com/user-attachments/assets/1b728ae4-23f5-46d1-bf52-eede30a2cb1e" />
+
+---
+
+✅ **Summary:**  
+- Use **J6** if you just want to supply 3.3 V and access UART (simplest method).  
+- Use **J5** if you need full control over the PA supply rail (advanced method).  
+
+
 ## Programming
 The Wings-SMD (with SMD module) is pre-flashed with:  
 **[argos-smd-at-kineis-firmware](https://github.com/arribada/argos-smd-at-kineis-firmware)**  
