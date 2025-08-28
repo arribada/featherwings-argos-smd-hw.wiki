@@ -232,7 +232,10 @@ Steps:
    - J5 pins: **VDD_PA**, **VPA_SEL**, **VPA_EN**, **GND**  
 
 This configuration ensures the PA is powered only by your external source, not the onboard LDO.
-<img width="1018" height="1003" alt="image" src="https://github.com/user-attachments/assets/1b728ae4-23f5-46d1-bf52-eede30a2cb1e" />
+
+<p align="center">
+   <img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/1b728ae4-23f5-46d1-bf52-eede30a2cb1e" />
+</p>
 
 ---
 
