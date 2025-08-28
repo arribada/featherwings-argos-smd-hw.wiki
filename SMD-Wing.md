@@ -66,6 +66,64 @@ NM = Not Mounted.
   <img src="https://github.com/user-attachments/assets/a71d2af9-3c56-43e3-be53-d75c26bdd8f6" alt="nRF52840 pinout">
 </p>
 
+## Hardware configuration
+The Wing communicates with the Feather via UART. By default, the two 0-Ω 0402 resistors must be soldered onto the board to enable communication.
+
+<p align="center">
+  <img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/521778f3-3806-463d-a812-e27d12065eb0" />
+</p>
+
+Another connection between the Feather and the Wing that can be added is the wake-up pin. In the firmware, PB3 is used by default (see main.c and lpm.c). On the Wing, PB3 is assigned to SWO by default in version 1.0 (this was changed in version 1.1 with the hardware modification described below).
+* Hardware solution
+
+* * Remove R23 resistors (0-ohm 0402)
+<p align="center">
+    <img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/77baf9e5-95a5-4e33-acff-f9d3582a669d" />
+</p>
+
+* * Populate resistor R18 (0-Ω, 0402).
+<p align="center">
+   <img width="450" height="300" alt="image" src="https://github.com/user-attachments/assets/f53c26c9-89fb-4a84-93d7-0d1137abd883" />
+</p>
+
+* Software solution
+
+Replace pin PB3 in the main.h file with the desired pin, and ensure that the appropriate 0-Ω resistors are connected to the Wing.
+```c
+#define EXT_WKUP_BUTTON_Pin GPIO_PIN_3
+#define EXT_WKUP_BUTTON_GPIO_Port GPIOB
+```
+
+Also check the lpm.c file and update the corresponding configWakeUpPins.
+```c
+/**
+ * @brief Function used to configure the external wakeup pins to exit low power mode (standby and
+ *        shutdown only)
+ *
+ * @note So far, it is coded to exit standby or shutdown only.
+ * @note So far, the wakeup pin is directly hardcoded in the core fo this function:
+ *       * WKUP2 (PC13, blue user button) falling edge.
+ *
+ * @todo Need to add input parameter to make it generic regarding the wakeup pins configuration.
+ */
+static void LPM_configWakeUpPins(void)
+{
+	/* Disable all wakeup first */
+	HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN1);
+	HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN2);
+	HAL_PWR_DisableWakeUpPin(PWR_WAKEUP_PIN3);
+
+	/* clear all wakeup flags in status register */
+	__HAL_PWR_CLEAR_FLAG(PWR_FLAG_WU);
+
+	/* But enable wakeup with:
+	 * * falling edge on wakeup pin 2, i.e. PC13,  user blue button
+	 * Pressing the user button will exit from shutdown mode.
+	 */
+	HAL_PWR_EnableWakeUpPin(PWR_WAKEUP_PIN3_HIGH);
+}
+```
+
 ## Programming
 The Wings-SMD, combined with the SMD module, is pre-programmed with the **argos-smd-at-kineis-firmware**. Currently, to program or update the SMD module through the Wings-SMD, a **TC2030-NL** (No Legs) connector is required. This connector must be attached to a compatible programmer, such as the **J-LINK Edu Mini** or an **ST-LINK**. During development, a **TC2030 clip** can be used to keep the programmer securely in place.
 
@@ -85,3 +143,5 @@ Includes:
 * CLS Emulsat (ask to CLS), software dedicated to test the communication with Adalm-PLUTO SDR
   * Version >= 0.9
 
+
+***
