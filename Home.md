@@ -31,11 +31,6 @@ Three kits are available:
 * the Wings-SMD (with an SMD Module module soldered)
 * the full kit includes the Wings-SMD board and a ready-flashed Feather board for immediate communication.
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f78d99be-eaed-4124-94c6-46dc47f08d05" alt="Order Kit">
-</p>
-<img width="443" alt="image" src="https://github.com/user-attachments/assets/f78d99be-eaed-4124-94c6-46dc47f08d05" />
-
 # Resources
 
 * [Arribada website order page](https://arribada.org/arribada-smd/)
