@@ -2,7 +2,7 @@
 
 ## Overview
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9cf936c4-3816-4088-a1c9-6905af9b1f83" alt="Full Kit">
+  <img src="https://arribada.org/wp-content/uploads/2025/01/SMD_wing_feature1.png" alt="Full Kit">
 </p>
 
 The **SMD Wings board** provides a complete solution for **satellite uplink development**.  
