@@ -253,6 +253,17 @@ To update or reprogram:
 - Compatible with **J-LINK Edu Mini** or **ST-LINK**  
 - For development: use a **TC2030 clip** to secure the programmer.  
 
+You can use SEGGER JLink Lite to flash, or re-flash, an Arribada SMD Wing board with updated firmware.
+
+1. Download the J-Link "J-Link Software and Documentation pack" - https://www.segger.com/downloads/jlink/
+2. Connect your J-Link via USB to your computer
+3. To verify that your J-Link is connected correctly and that your TC2030-NL cable is plugged in correctly, open the software J-Flash and create a new project. Select STM32WL55JC_M4 as your target and leave the Target Interface at SWD, 4000 kHz
+4. Select Target > Connect
+5. Verify that you see "Connected Successfully" as the last output in the on-screen Log. If you do, proceed to the next step, otherwise confirm the orientation of your J-Link cabling. Note - the Feather also needs to be powered with a battery when flashing, as it passes 3v3 power through the SMD you are attempting to flash on the Wing.
+6. Now that your connection is verified, open the Segger software J-Link Lite and select the same target device, interface and speed as above.
+7. Select the argos-smd-at-kineis-firmware.hex file found in the firmware ZIP
+8. Click program.
+
 ---
 
 # Firmware
