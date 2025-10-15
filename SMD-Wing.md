@@ -249,7 +249,7 @@ The Wings-SMD (with SMD module) is pre-flashed with:
 **[argos-smd-at-kineis-firmware](https://github.com/arribada/argos-smd-at-kineis-firmware)**  
 
 To update or reprogram:  
-- Requires **[TC2030-IDC-NL](https://www.tag-connect.com/product/tc2030-idc-nl)** connector (No Legs)  
+- Requires **[TC2030-IDC-NL](https://www.tag-connect.com/product/tc2030-ctx-nl-6-pin-no-legs-cable-with-10-pin-micro-connector-for-cortex-processors)** connector (No Legs)  
 - Compatible with **J-LINK Edu Mini** or **ST-LINK**  
 - For development: use a **TC2030 clip** to secure the programmer.  
 
