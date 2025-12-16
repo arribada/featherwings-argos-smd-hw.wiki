@@ -1,5 +1,3 @@
-# Argos SMD Wing – Quick Start Guide
-
 This guide describes the minimal steps required to power, connect, configure, and validate an Argos SMD Wing or SMD module.
 
 ---
