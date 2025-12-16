@@ -2,7 +2,7 @@ This guide describes the minimal steps required to power, connect, configure, an
 
 ---
 
-## 1. Prerequisites
+# 1. Prerequisites
 
 Before using the Argos SMD Wing or SMD module, you must contact **CLS** to obtain the mandatory configuration parameters required to operate on the Argos network:
 
@@ -16,7 +16,7 @@ These parameters are unique and must be provided by CLS.
 
 ---
 
-## 2. Power Supply Requirements
+# 2. Power Supply Requirements
 
 The SMD Wing (or SMD module) requires **two independent power supplies**:
 
@@ -29,7 +29,7 @@ The SMD Wing (or SMD module) requires **two independent power supplies**:
 
 ---
 
-## 3. Hardware Connection
+# 3. Hardware Connection
 
 The SMD Wing can be directly connected to an **[Adafruit Feather nRF52840](https://www.adafruit.com/product/4062?srsltid=AfmBOoqeNzuVW6OWjFsMyV3Fwr0uF7qsLizzO_IjNbRsj8FaE6p99DiF)**, which simplifies hardware integration and software usage.
 
@@ -43,7 +43,7 @@ Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-
 
 ---
 
-## 4. Firmware Verification
+# 4. Firmware Verification
 
 Once the **UART interface** is connected:
 
@@ -55,7 +55,7 @@ AT+FW=?
 
 ---
 
-## 5. Communication Test
+# 5. Communication Test
 
 To verify that the UART communication is operational:
 
@@ -74,7 +74,7 @@ Expected response:
 
 ---
 
-## 6. Module Configuration
+# 6. Module Configuration
 
 Enter the configuration parameters provided by CLS, all following parameters are store in flash. We need to do it only once.
 
@@ -84,7 +84,7 @@ AT+ADDR=XXXXXXXX
 AT+SECKEY=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
-### Radio Configuration
+## Radio Configuration
 
 Configure the radio modulation using the value provided by CLS.
 
@@ -115,7 +115,7 @@ For this quick start procedure, it is recommended to **reboot the device** to en
 
 ---
 
-## 7. Configuration Verification
+# 7. Configuration Verification
 
 Read back all parameters to ensure the configuration has been correctly applied:
 
@@ -128,7 +128,7 @@ AT+RCONF=?
 
 ---
 
-## 8. Low Power Modes
+# 8. Low Power Modes
 
 The low-power mode can be configured using:
 
@@ -153,13 +153,13 @@ Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-
 
 ---
 
-## 9. Connect Antenna
+# 9. Connect Antenna
 
 Connect an antenna compatible with 401Mhz on the u.Fl connector and test the communication with [Adalm pluto](https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/adalm-pluto.html) and EmulSat from CLS or with a satellite.
 
 ---
 
-## 10. Next Steps
+# 10. Next Steps
 
 - Integrate the SMD Wing into your firmware
 - Refer to the AT command reference for advanced features
