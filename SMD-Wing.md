@@ -21,7 +21,8 @@ This board is dedicated for use with **Adafruit Feather boards** and has been th
 Versioning is managed via **GitHub Releases** and **Tags**.  
 
 - **Latest (02/2025):**
-  * **V1.0 production** (`branch breakout-v1.0`)
+  * **V1.1 production** (`branch breakout-v1.0`)
+
 
 ---
 
