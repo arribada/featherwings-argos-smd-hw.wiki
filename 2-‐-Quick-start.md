@@ -39,7 +39,7 @@ The SMD Wing can be directly connected to an **[Adafruit Feather nRF52840](https
 
 If the SMD Wing is interfaced with **another host platform**, follow the steps below.
 
-Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-smd-hw/wiki/SMD-Wing#pinout)** for detailed signal mapping and electrical characteristics.
+Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-‐-Details#pinout)** for detailed signal mapping and electrical characteristics.
 
 ---
 
@@ -51,7 +51,7 @@ Once the **UART interface** is connected:
 ```
 AT+FW=?
 ```
-2. If required, update the firmware by following the **[SMD Wing Programming](https://github.com/arribada/featherwings-argos-smd-hw/wiki/SMD-Wing#programming)** section of this wiki.
+2. If required, update the firmware by following the **[SMD Wing Programming](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-‐-Details#programming)** section of this wiki.
 
 ---
 
@@ -149,7 +149,7 @@ LOW_POWER_MODE_SHUTDOWN = 0x08
 ⚠️ **Important:**  
 When using **STANDBY** or **SHUTDOWN** modes, the **PB3 pin must be held HIGH** to wake up the module.
 
-Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-smd-hw/wiki/SMD-Wing#pinout)** for wake-up signal details.
+Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-‐-Details#pinout)** for wake-up signal details.
 
 ---
 
