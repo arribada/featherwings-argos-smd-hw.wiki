@@ -151,6 +151,11 @@ When using **STANDBY** or **SHUTDOWN** modes, the **PB3 pin must be held HIGH** 
 
 Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-‐-Details#pinout)** for wake-up signal details.
 
+⚠️ If you board is V1.1, you need to follow [this](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-%E2%80%90-Details#wake-up-pin), remove R23 and add R18 or change the firmware to use PB13 instead of PB3.
+PB3 is the 8th pin of the connector, the shortest one, starting from the top (where the U.FL is). 
+
+
+
 ---
 
 # 9. Connect Antenna
