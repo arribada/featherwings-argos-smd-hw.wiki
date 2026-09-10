@@ -213,7 +213,8 @@ In some scenarios, you may wish to operate the **Wings-SMD board without a Feath
 ### Option 1 – Direct Power Supply with Onboard LDO
 If you can provide a stable **3.3 V supply** directly to the breakout board, the onboard **LDO regulator** will continue to power the **PA (Power Amplifier)** in this mode.
 
-- Supply **3.3 V** and connect **RX/TX/GND** through **J6** for communication with your MCU.  
+- Supply **3.3 V** and connect **RX/TX/GND** through **J6** for communication with your MCU.
+  - Important to know that normaly pin 1 on J2 is Battery pin.
 - The onboard power path remains unchanged, simplifying setup.
 
 
