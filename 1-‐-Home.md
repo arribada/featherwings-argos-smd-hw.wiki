@@ -36,5 +36,5 @@ Three kits are available:
 * [Arribada website order page](https://arribada.org/arribada-smd/)
 * [SMD Module firmware](https://github.com/arribada/argos-smd-at-kineis-firmware) based on Kineis stack
 * Feather nRF52840 [Arduino test code](https://github.com/arribada/argos-smd-test-arduino)
-* [SMD module](https://github.com/arribada/argos-smd-hw) (not open yet)
-* [SMD module Zephyr driver](https://github.com/arribada/argos-smd-driver-zephyr) (not open yet)
+* [SMD module](https://github.com/arribada/argos-smd-hw)
+* [SMD module Zephyr driver](https://github.com/arribada/argos-smd-driver-zephyr)
