@@ -23,7 +23,7 @@ The SMD Wing (or SMD module) requires **two independent power supplies**:
 | Supply | Voltage Range | Description |
 |------|---------------|-------------|
 | VDD MCU | 3.3 V | Main supply for the MCU |
-| VDD RF | 1.8 V – 5.5 V | Radio power supply |
+| VDD RF (PA input) | 1.8 V – 5.5 V | Input to the onboard TPS63901 buck-boost regulator, which must output 3.3 V nominal to the module's VDD_EXTPA pins (required for rated RF output power and to keep pre-certification valid) |
 
 ⚠️ These power domains **are decoupled** however if you know that you can have enough voltage with main 3V3 you can use only one power line.
 
@@ -111,7 +111,7 @@ After **each radio configuration change**, the MAC profile must be reloaded:
 AT+KMAC=1
 ```
 
-For this quick start procedure, it is recommended to **reboot the device** to ensure that all parameters are correctly stored in flash memory.
+`AT+ID`, `AT+ADDR`, `AT+SECKEY` and `AT+RCONF` are written to flash immediately, a reboot is not required for them to persist. For this quick start procedure it is still recommended to **reboot the device** afterwards, so the firmware reloads the MAC profile with the new configuration.
 
 ---
 
@@ -130,10 +130,16 @@ AT+RCONF=?
 
 # 8. Low Power Modes
 
-The low-power mode can be configured using:
+The low-power mode can be configured using (hex value only, decimal is rejected):
 
 ```
-AT+LPM
+AT+LPM=0x<bitmap>
+```
+
+Read back the currently allowed modes with:
+
+```
+AT+LPM=?
 ```
 
 Available modes:
@@ -151,8 +157,9 @@ When using **STANDBY** or **SHUTDOWN** modes, the **PB3 pin must be held HIGH** 
 
 Refer to **[SMD Wing – Pinout](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-‐-Details#pinout)** for wake-up signal details.
 
-⚠️ If you board is V1.1, you need to follow [this](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-%E2%80%90-Details#wake-up-pin), remove R23 and add R18 or change the firmware to use PB13 instead of PB3.
-PB3 is the 8th pin of the connector, the shortest one, starting from the top (where the U.FL is). 
+⚠️ **Wing v1.0 only:** PB3 is connected to the SWO line of the debug connector. To use the wake-up pin, follow [this](https://github.com/arribada/featherwings-argos-smd-hw/wiki/3-%E2%80%90-Details#wake-up-pin): remove **R23** and fit the D9 to PB3 resistor (**R18** on the PCB silkscreen, **R12** in the schematic). On **Wing v1.1** this is the default assembly (R23 not fitted, R18/R12 fitted): nothing to do.
+Do not change the firmware to use PB13: only PB3 (WKUP3) can wake the module from STANDBY/SHUTDOWN.
+PB3 is driven by the Feather pin **D9**. It is the 8th pin of the connector, the shortest one, starting from the top (where the U.FL is). 
 
 
 
