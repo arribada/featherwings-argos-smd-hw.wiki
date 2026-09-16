@@ -35,7 +35,7 @@ Versioning is managed via **GitHub Releases** and **Tags**.
   - Powered by **USB** or **Battery** (required for uplink)  
   - **System voltage (3.3 V)** required for core operation  
 - **Tested with nRF52840 Feather**, enabling BLE communication  
-- **Reference design** includes a dedicated LDO for the power amplifier  
+- **Reference design** includes a dedicated TPS63901 buck-boost regulator for the power amplifier  
 - **u.FL connector** and **Pi-filter** integrated  
 - **On-board programmer**  
 - **Pinout** provides easy access to Serial/UART for KimGUI communication  
@@ -74,11 +74,12 @@ The PA amplifier is powered via the **TPS63901 buck/boost converter**.
 
 - **Input range:** 1.8 V – 5.5 V  
 - **Quiescent current:** 75 nA  
-- **Output:** 3.3 V (400 mA, SEL = HIGH) or 1.8 V (SEL = LOW)  
-- **Control:** SEL pin managed either by **SMD GPIOC1** or **Feather D11**  
+- **Output:** 3.3 V (400 mA, SEL = HIGH, recommended) or a secondary voltage (SEL = LOW, 1.8 V by default). The secondary voltage is not recommended: the PA needs 3.3 V to reach the expected RF output power.  
+- **Control:** SEL (VPA_SEL) is driven by **SMD PC1** or **Feather D10**, EN (VPA_EN) by **SMD PC0** or **Feather D11**.  
+- **Pull resistors:** keep a pull-up on SEL and a pull-down on EN. They keep the regulator in a defined state when the SMD is in STANDBY/SHUTDOWN or powered off, because its GPIOs are no longer driven.  
 - **Secondary voltage:** adjustable via resistor R27  
 
-⚠️ **Note:** In the schematic, the **SEL pin is mislabeled as PGOOD**. Update accordingly.  
+⚠️ **Note:** On the v1.0 schematic, the SEL net at module pad PC1 was labeled `VPA_PGOOD` instead of `VPA_SEL`. This has already been corrected on the v1.1 schematic.  
 
 ⏱ **Startup time:** ~2.375 ms to ramp up to 3.3 V (soft-start).  
 
@@ -88,7 +89,7 @@ The PA amplifier is powered via the **TPS63901 buck/boost converter**.
 
 ### Wing ↔ Feather Interface
 Each pin from the Feather headers is routed through a **0-Ω resistor**.  
-By default, only **UART** and **Wake-up** signals are actively connected.  
+By default (Wing v1.1), only **UART** and **Wake-up** (Feather D9 to PB3, R18 on the silkscreen / R12 in the schematic) signals are actively connected.  
 
 The Feather provides:  
 - **3.3 V power**  
@@ -115,7 +116,7 @@ Provides access to:
 - Controlled directly by STM32.  
 - **Wing v1.0**: missing pull-up (VPA_SEL) and pull-down (VPA_EN) → undefined states if STM is OFF.  
 - **Wing v1.1**: resistors added.  
-- **VDD_PA** directly connected to LDO output → cut PCB trace before injecting external voltages.  
+- **VDD_PA** directly connected to the TPS63901 output → cut PCB trace before injecting external voltages.  
 
 ---
 
@@ -135,7 +136,7 @@ Used for **SMD module programming**.
 #### J7 – I²C Connector (Qwiic)
 - Qwiic-compatible I²C port.  
 - Default: connected to Feather.  
-- To connect to SMD: populate **R15 & R16**.  
+- To connect to SMD: populate **R14 & R16**.  
 
 ---
 
@@ -164,17 +165,17 @@ By default, two **0-Ω 0402 resistors** must be soldered to enable communication
 </p>
 
 ### Wake-Up Pin
-By default, firmware uses **PB3** (see *main.c* and *lpm.c*).  
-- **Wing v1.0:** PB3 used as SWO  
-- **Wing v1.1:** HW modification applied (see below)  
+By default, the firmware uses **PB3** (module pad P23, WKUP3, see *main.c* and *lpm.c*). On the Wing, PB3 is driven by the Feather pin **D9** through a 0 Ω resistor: **R18 on the PCB silkscreen, R12 in the schematic** (same part). PB3 is the only wake-up capable pin on the STM32WL55 and it is shared with SWO.
+- **Wing v1.1 (default assembly):** R23 (SWO to debug connector) not fitted, R18/R12 fitted. The wake-up pin works out of the box.
+- **Wing v1.0:** PB3 is connected to SWO through R23. Apply the hardware solution below.
 
-#### Hardware Solution
+#### Hardware Solution (Wing v1.0 only)
 - Remove **R23** (0-Ω 0402)  
 <p align="center">
   <img width="450" height="300" src="https://github.com/user-attachments/assets/77baf9e5-95a5-4e33-acff-f9d3582a669d" />
 </p>
 
-- Populate **R18** (0-Ω 0402)  
+- Populate **R18** (0-Ω 0402, R12 in the schematic)  
 <p align="center">
   <img width="450" height="300" src="https://github.com/user-attachments/assets/f53c26c9-89fb-4a84-93d7-0d1137abd883" />
 </p>
@@ -210,8 +211,8 @@ In some scenarios, you may wish to operate the **Wings-SMD board without a Feath
 
 ---
 
-### Option 1 – Direct Power Supply with Onboard LDO
-If you can provide a stable **3.3 V supply** directly to the breakout board, the onboard **LDO regulator** will continue to power the **PA (Power Amplifier)** in this mode.
+### Option 1 – Direct Power Supply with Onboard Regulator
+If you can provide a stable **3.3 V supply** directly to the breakout board, the onboard **TPS63901 buck-boost regulator** will continue to power the **PA (Power Amplifier)** in this mode.
 
 - Supply **3.3 V** and connect **RX/TX/GND** through **J6** for communication with your MCU.
   - Important to know that normaly pin 1 on J2 is Battery pin.
@@ -224,16 +225,16 @@ If you can provide a stable **3.3 V supply** directly to the breakout board, the
 
 ---
 
-### Option 2 – Bypass the Onboard LDO via J5
-For more advanced testing, it is possible to bypass the breakout board’s LDO and power the PA externally using **J5**.
+### Option 2 – Bypass the Onboard Regulator via J5
+For more advanced testing, it is possible to bypass the breakout board’s TPS63901 regulator and power the PA externally using **J5**.
 
 Steps:
-1. **Cut the option pad** that connects the LDO output to the PA power line.  
+1. **Cut the option pad** that connects the TPS63901 output to the PA power line.  
    *(This isolates the onboard regulator from the PA.)*  
 2. Provide your **external PA supply** via **J5**.  
    - J5 pins: **VDD_PA**, **VPA_SEL**, **VPA_EN**, **GND**  
 
-This configuration ensures the PA is powered only by your external source, not the onboard LDO.
+This configuration ensures the PA is powered only by your external source, not the onboard TPS63901 regulator.
 
 <p align="center">
    <img width="500" height="500" alt="image" src="https://github.com/user-attachments/assets/1b728ae4-23f5-46d1-bf52-eede30a2cb1e" />
@@ -272,7 +273,7 @@ You can use SEGGER JLink Lite to flash, or re-flash, an Arribada SMD Wing board 
 See dedicated Wiki pages for details:  
 - [SMD Module firmware](https://github.com/arribada/argos-smd-at-kineis-firmware) (Kineis stack)  
 - [Arduino test code for Feather nRF52840](https://github.com/arribada/argos-smd-test-arduino)  
-- [Zephyr SMD driver](https://github.com/arribada/argos-smd-driver-zephyr) *(coming soon)*  
+- [Zephyr SMD driver](https://github.com/arribada/argos-smd-driver-zephyr)  
 
 ---
 
