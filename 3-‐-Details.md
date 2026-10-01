@@ -144,10 +144,41 @@ Provides access to:
 ---
 
 #### J6 – UART Connector (STM32)
-Provides external access to STM32 UART.  
-- **3V3, RX, TX, GND**
 
-⚠️ **Warning:** If Feather communicates via UART, the line may be **unavailable** when also used on PC with KimGUI.  
+Provides direct access to the LPUART of the SMD module (STM32WL55, PA2/PA3).
+
+| J6 pin | Signal | Direction (module side) |
+|---|---|---|
+| 1 | 3V3 | Tied to the Feather 3V3 through R17 |
+| 2 | RX | Input of the SMD module |
+| 3 | TX | Output of the SMD module |
+| 4 | GND | |
+
+⚠️ **J6 signals are named from the module's point of view**, unlike the Feather headers (J3), which follow the Feather convention.
+
+This connector lets you talk to the SMD module directly from a PC (serial terminal or CLS KimGUI), for example to check that the module answers AT commands, independently of the Feather.
+
+⚠️ **Only one master on the UART:** the module UART is also routed to the Feather headers through two 0-Ω resistors, **R5** (module TX to Feather RX) and **R6** (Feather TX to module RX). If the Feather drives its TX line while a PC is connected on J6, both masters conflict and the module will not answer reliably.
+
+**To use J6 with a Feather plugged in, choose one of these two options:**
+
+1. **Silence the Feather (no soldering):** flash an empty sketch, or any sketch that does not open the UART connected to the Wing. The Feather then only powers the board and leaves the UART lines free.
+2. **Isolate the Feather (hardware):** remove **R5 and R6** (0-Ω 0402). J6 is wired on the module side of these resistors, so it keeps working while the Feather is fully disconnected from the UART. Re-solder R5 and R6 to restore communication with the Feather.
+
+**Wiring a USB-to-serial adapter (3.3 V logic only):**
+
+| Adapter | J6 |
+|---|---|
+| GND | GND (J6-4) |
+| TX | RX (J6-2) |
+| RX | TX (J6-3) |
+| 3V3 | **not connected** if the Feather powers the board |
+
+⚠️ Do not connect the adapter 3.3 V when the Feather is powered (USB or battery): J6-1 is tied to the Feather 3V3 rail, so two supplies would end up in parallel and may back-feed each other. A common ground is enough.
+
+**Serial settings:** 9600 baud, 8N1.
+
+✅ **Quick check:** send `AT+PING=?`, the module should answer `+OK`. If it answers on J6 but not through the Feather, the issue is on the Feather side (sketch, pins, R5/R6). If it does not answer on J6 either, contact us.
 
 ---
 
